@@ -588,7 +588,7 @@ function renderHome(){
   $('hello').textContent=(hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond')+', '+M.name+'!';
   $('stN').textContent=st;$('streak').classList.toggle('off',!done);
   $('stT').textContent=st===0?'Oefen vandaag en begin je reeks':(st===1?'dag':'dagen')+' op rij'+(done?'':' · oefen vandaag om door te gaan');
-  $('dayTxt').textContent=done?'Dagdoel gehaald':n+' van '+GOAL;$('day').classList.toggle('done',done);
+  $('dayTxt').textContent=n+' van '+GOAL+(done?' ✓':'');$('day').classList.toggle('done',done);
   $('dayBar').style.width=(done?100:Math.min(100,n/GOAL*100))+'%';$('dayBar').style.background=done?'var(--ok)':'var(--or)';
   $('examBtn').hidden=!M.exam;
   $('badges').innerHTML=THEMES.map((th,i)=>{const tot=th[2]-th[1]+1,on=M.badges.includes(i),k=themeKnown(th);return '<div class="bdg'+(on?' on':'')+'" style="--c:'+TC[i]+';--p:'+(k/tot*100).toFixed(1)+'%"><div class="ring"><div class="disc">'+icon(i,30)+'</div></div>'+th[0]+'<small>'+(on?tot+'/'+tot:k+'/'+tot)+'</small></div>'}).join('');
