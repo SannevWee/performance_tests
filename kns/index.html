@@ -113,7 +113,7 @@ h2{font-size:18px;margin:26px 0 10px}
   <div id="nameCard" hidden>
     <p class="hello">Hoe heet je?</p>
     <input id="nameIn" maxlength="20" autocomplete="given-name" aria-label="Je naam">
-    <button class="go" id="nameOk">Start</button>
+    <button class="go" id="nameOk">Opslaan</button>
   </div>
   <div id="homeMain">
     <p class="hello" id="hello"></p>
@@ -138,7 +138,8 @@ h2{font-size:18px;margin:26px 0 10px}
     <h2>Badges</h2>
     <div class="badges" id="badges"></div>
     <p class="note">Een vraag ken je als je hem op 3 verschillende dagen goed hebt.<br>Het proefexamen komt als je alle 100 vragen kent.</p>
-    <button class="tiny" id="resetBtn">Opnieuw beginnen</button>
+    <button class="tiny" id="nameBtn">Naam wijzigen</button>
+    <button class="tiny" id="resetBtn" style="margin-top:4px">Opnieuw beginnen</button>
     <p class="note">Vragen en foto's: fotoboek Naar Nederland, © 2014 Ministerie van SZW.</p>
   </div>
 </main>
@@ -552,6 +553,7 @@ $('stopBtn').onclick=()=>{clearInterval(tick);hush();$('eVerdict').style.color='
 $('eHome').onclick=()=>{$('eVerdict').style.color='';renderHome()};
 $('nameOk').onclick=()=>{const v=$('nameIn').value.trim();if(!v){$('nameIn').focus();return}M.name=v.slice(0,20);saveM();renderHome()};
 $('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('nameOk').onclick()});
+$('nameBtn').onclick=()=>{$('nameIn').value=M.name;$('nameCard').hidden=false;$('homeMain').hidden=true;window.scrollTo(0,0);$('nameIn').focus()};
 let armed=false;
 $('resetBtn').onclick=()=>{if(!armed){armed=true;$('resetBtn').textContent='Alles wissen? Tik nog een keer';setTimeout(()=>{armed=false;$('resetBtn').textContent='Opnieuw beginnen'},4000);return}S={};save();M={name:M.name,days:{},done:{},badges:[],exam:false};saveM();armed=false;$('resetBtn').textContent='Opnieuw beginnen';renderHome()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)renderHome()});
