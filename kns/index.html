@@ -67,6 +67,40 @@ h2{font-size:18px;margin:26px 0 10px}
 #nameIn{width:100%;font:inherit;font-size:22px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:14px}
 .news{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
 .news li{background:rgba(255,122,0,.16);border-radius:12px;padding:10px 14px;font-weight:700}
+#cele{position:fixed;inset:0;z-index:8;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;animation:fadeIn .25s both}
+.flameWrap{position:relative;width:190px;height:200px;display:grid;place-items:center}
+.glow{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,0,.55),rgba(255,122,0,0) 65%);animation:glow 1.6s ease-in-out infinite alternate}
+.flame{position:relative;width:150px;height:180px;transform-origin:50% 95%;animation:flamePop .7s cubic-bezier(.2,1.6,.4,1) both,flicker 1.1s .7s ease-in-out infinite alternate}
+.flame .in{transform-origin:50% 95%;animation:flicker .7s ease-in-out infinite alternate-reverse}
+.roll{height:96px;overflow:hidden;font-size:96px;line-height:96px;font-weight:800}
+.roll div{transform:translateY(-50%);animation:roll .6s .9s cubic-bezier(.3,1.4,.5,1) both}
+.cLabel{font-size:26px;font-weight:800;animation:rise .5s 1.3s both}
+.cSub{font-size:18px;opacity:.9;animation:rise .5s 1.5s both}
+.week{display:flex;gap:8px;margin:14px 0 6px;animation:rise .5s 1.7s both}
+.week div{font-size:13px;opacity:.85}
+.week i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);margin-bottom:4px;font-style:normal}
+.week .d i{background:var(--or)}
+.week .now i{animation:dotFill .5s 2.2s cubic-bezier(.2,1.8,.4,1) both}
+#celeOk{background:#fff;color:var(--blue);font-weight:800;font-size:22px;min-height:64px;width:min(100%,360px);margin-top:16px;animation:rise .5s 2.5s both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes flamePop{from{transform:scale(0)}}
+@keyframes flicker{from{transform:scale(1,1) rotate(-1.5deg)}to{transform:scale(1.04,1.09) rotate(1.5deg)}}
+@keyframes glow{from{transform:scale(.85);opacity:.6}to{transform:scale(1.1);opacity:1}}
+@keyframes roll{from{transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes dotFill{from{background:rgba(255,255,255,.16);transform:scale(.4)}}
+/* perfect round */
+.perfect{position:relative;height:230px;display:grid;place-items:center;margin:0 0 6px}
+.rays{position:absolute;width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(rgba(242,177,0,.32) 0 12deg,transparent 12deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 14s linear infinite,fadeIn .8s .3s both}
+.medal{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#f2b100 60%,#d99400);border:7px solid #fff3c4;box-shadow:0 8px 24px rgba(217,148,0,.45);display:grid;place-items:center;color:#5a3d00;font-weight:800;font-size:44px;animation:medal .8s cubic-bezier(.2,1.7,.4,1) both;overflow:hidden}
+.medal::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(110%);animation:shine 2.4s 1s ease-in-out infinite}
+.stars{display:flex;justify-content:center;gap:4px;margin:0 0 10px}
+.stars svg{color:var(--busy);animation:starPop .4s cubic-bezier(.2,2,.4,1) both}
+.pTitle{font-size:40px;font-weight:800;margin:0;text-align:center;color:var(--ok);animation:rise .5s .5s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes medal{from{transform:scale(0) rotate(-180deg)}}
+@keyframes shine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes starPop{from{transform:scale(0) rotate(-90deg);opacity:0}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 /* quiz */
 #quiz{height:100dvh;display:flex;flex-direction:column;gap:10px;padding-block:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-bottom))}
@@ -103,7 +137,7 @@ h2{font-size:18px;margin:26px 0 10px}
 .wl li{background:var(--card);border-radius:14px;padding:12px 14px;font-size:16px;display:flex;gap:12px;align-items:center}
 .wl img{width:84px;border-radius:8px;flex:none}
 .wl .g{color:var(--ok);font-weight:700;display:block}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -164,6 +198,11 @@ h2{font-size:18px;margin:26px 0 10px}
 </main>
 
 <main id="end" class="wrap" hidden>
+  <div id="ePerfect" hidden>
+    <div class="perfect"><div class="rays"></div><div class="medal" id="eMedal"></div></div>
+    <div class="stars" id="eStars"></div>
+    <p class="pTitle">Perfect!</p>
+  </div>
   <p class="verdict" id="eVerdict"></p>
   <p class="big" id="eBig"></p>
   <p id="eSub" style="margin:0 0 14px"></p>
@@ -173,6 +212,16 @@ h2{font-size:18px;margin:26px 0 10px}
   <button class="second" id="eHome">Klaar voor nu</button>
 </main>
 
+<div id="cele" hidden>
+  <div class="flameWrap"><div class="glow"></div>
+    <svg class="flame" viewBox="0 0 100 120" aria-hidden="true"><path fill="#ff7a00" d="M50 4C58 30 86 46 86 80a36 36 0 0 1-72 0c0-16 9-27 15-39 4 10 8 14 13 12C40 36 42 18 50 4z"/><path class="in" fill="#ffd23a" d="M50 58c6 12 17 19 17 33a17 17 0 0 1-34 0c0-12 10-19 17-33z"/></svg>
+  </div>
+  <div class="roll"><div><span id="cOld"></span><br><span id="cNew"></span></div></div>
+  <div class="cLabel" id="cLabel"></div>
+  <div class="cSub" id="cSub"></div>
+  <div class="week" id="cWeek"></div>
+  <button id="celeOk">Verder</button>
+</div>
 <canvas id="fx" hidden></canvas>
 <script>
 {
@@ -395,16 +444,34 @@ const save=()=>{try{localStorage.setItem('kns-v1',JSON.stringify(S))}catch(e){}}
 let M={name:'',days:{},done:{},badges:[],exam:false};
 try{M=Object.assign(M,JSON.parse(localStorage.getItem('kns-meta')||'{}')||{})}catch(e){}
 const saveM=()=>{try{localStorage.setItem('kns-meta',JSON.stringify(M))}catch(e){}};
+let goalNew=false,afterCele=null;
 function streak(){let n=0,i=M.done[day()]?0:-1;while(M.done[day(i)]){n++;i--}return n}
 function themeKnown(t){let k=0;for(let i=t[1];i<=t[2];i++)if(S[i]&&S[i].b>=KNOWN)k++;return k}
 // checks day goal, badges and exam unlock; returns the news lines that are new
 function check(){
   const t=day(),news=[],n=M.days[t]||0;
-  if(!M.done[t]&&n>0&&(n>=GOAL||!pickRound().ids.length)){M.done[t]=true;const s=streak();news.push('Dagdoel gehaald! '+s+(s===1?' dag':' dagen')+' op rij')}
+  if(!M.done[t]&&n>0&&(n>=GOAL||!pickRound().ids.length)){M.done[t]=true;goalNew=true;const s=streak();news.push('Dagdoel gehaald! '+s+(s===1?' dag':' dagen')+' op rij')}
   THEMES.forEach((th,i)=>{if(!M.badges.includes(i)&&themeKnown(th)===th[2]-th[1]+1){M.badges.push(i);news.push('Nieuwe badge: '+th[0])}});
   if(!M.exam&&counts().k===Q.length){M.exam=true;news.push('Je kent alle 100 vragen! Het proefexamen is open.')}
   const keep=Object.keys(M.days).sort().slice(-90),d={};for(const k of keep)d[k]=M.days[k];M.days=d;
   if(news.length)saveM();return news}
+function showStreak(n,cb,demo){
+  $('cOld').textContent=n-1;$('cNew').textContent=n;
+  $('cLabel').textContent=(n===1?'dag':'dagen')+' op rij!';
+  $('cSub').textContent='Dagdoel gehaald'+(M.name?', '+M.name:'')+'!';
+  const wd=['zo','ma','di','wo','do','vr','za'];let w='';
+  for(let i=-6;i<=0;i++){const d=new Date();d.setDate(d.getDate()+i);const on=demo?i>-n:!!M.done[day(i)];
+    w+='<div class="'+(on?'d':'')+(i===0?' now':'')+'"><i>'+(on?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+'</i>'+wd[d.getDay()]+'</div>'}
+  $('cWeek').innerHTML=w;afterCele=cb||null;
+  const c=$('cele');c.hidden=true;void c.offsetWidth;c.hidden=false;
+  setTimeout(()=>confetti(60),2200);$('celeOk').focus()}
+$('celeOk').onclick=()=>{$('cele').hidden=true;const f=afterCele;afterCele=null;if(f)f()};
+function playEnd(perfect,big){
+  const e=$('end');$('ePerfect').hidden=!perfect;$('eBig').hidden=perfect;$('eVerdict').hidden=perfect;
+  if(perfect){$('eMedal').textContent=total+'/'+total;
+    $('eStars').innerHTML=Array.from({length:total},(_,i)=>'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="animation-delay:'+(0.7+i*0.09).toFixed(2)+'s"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.700 1.400 6.800L12 17.200 5.900 20.600l1.400-6.800L2.200 9.100l6.900-.8z"/></svg>').join('')}
+  e.hidden=true;void e.offsetWidth;e.hidden=false;
+  confetti(perfect?160:big?90:30)}
 function confetti(n=90){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const c=$('fx'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,col=['#ff7a00','#1b3a8c','#0a8a4a','#f2b100','#d1263a'];
@@ -438,7 +505,7 @@ function renderHome(){
   $('dayBar').style.width=(done?100:Math.min(100,n/GOAL*100))+'%';$('dayBar').style.background=done?'var(--ok)':'var(--or)';
   $('examBtn').hidden=!M.exam;
   $('badges').innerHTML=THEMES.map((th,i)=>{const tot=th[2]-th[1]+1,on=M.badges.includes(i);return '<div class="bdg'+(on?' on':'')+'"><i>'+(on?'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.400 6.8L12 17.2 5.9 20.6l1.400-6.8L2.2 9.1l6.9-.8z"/></svg>':themeKnown(th)+'/'+tot)+'</i>'+th[0]+'</div>'}).join('');
-  if(news.length)confetti();
+  if(goalNew){goalNew=false;showStreak(st)}else if(news.length)confetti();
   $('kNum').textContent=c.k;
   $('bKnow').style.width=c.k+'%';$('bBusy').style.width=c.b+'%';
   $('lKnow').textContent=c.k+' ken je';$('lBusy').textContent=c.b+' aan het leren';$('lNew').textContent=c.n+' nieuw';
@@ -523,9 +590,10 @@ function finishRound(){
   $('eSub').textContent='in één keer goed. Je kent nu '+c.k+' van de 100 vragen.';
   $('eList').innerHTML=listHTML(wrongSet);
   const news=check();$('eNews').textContent='';for(const x of news){const li=document.createElement('li');li.textContent=x;$('eNews').appendChild(li)}
-  confetti(news.length||!wrongSet.length?90:30);
   $('eAgain').textContent='Nog een ronde';$('eAgain').onclick=startPractice;
   show('end');
+  const perfect=!wrongSet.length&&mode!=='exam',big=news.length>0;
+  if(goalNew){goalNew=false;showStreak(streak(),()=>playEnd(perfect,big))}else playEnd(perfect,big);
 }
 function finishExam(){
   clearInterval(tick);hush();const t=day();
@@ -536,7 +604,7 @@ function finishExam(){
   $('eVerdict').style.color=pass?'var(--ok)':'var(--bad)';
   $('eBig').textContent=good+' van '+total;
   $('eSub').textContent='Je hebt '+PASS+' goed nodig.'+(wrong.length?' Deze vragen waren fout:':'');
-  $('eList').innerHTML=listHTML(wrong);$('eNews').textContent='';if(pass)confetti();
+  $('eList').innerHTML=listHTML(wrong);$('eNews').textContent='';$('ePerfect').hidden=true;$('eBig').hidden=false;$('eVerdict').hidden=false;if(pass)confetti();
   $('eAgain').textContent=wrong.length?'Foute vragen oefenen':'Oefenen';$('eAgain').onclick=startPractice;
   show('end');
 }
@@ -554,6 +622,9 @@ $('eHome').onclick=()=>{$('eVerdict').style.color='';renderHome()};
 $('nameOk').onclick=()=>{const v=$('nameIn').value.trim();if(!v){$('nameIn').focus();return}M.name=v.slice(0,20);saveM();renderHome()};
 $('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('nameOk').onclick()});
 $('nameBtn').onclick=()=>{$('nameIn').value=M.name;$('nameCard').hidden=false;$('homeMain').hidden=true;window.scrollTo(0,0);$('nameIn').focus()};
+let taps=0,tapT=0;
+$('hello').onclick=()=>{const n=Date.now();taps=n-tapT<600?taps+1:1;tapT=n;if(taps<5)return;taps=0;
+  showStreak(5,()=>{mode='learn';total=10;wrongSet=[];$('eSub').textContent='in één keer goed. (Dit is een voorbeeld.)';$('eNews').textContent='';$('eList').innerHTML='';$('eAgain').textContent='Nog een ronde';$('eAgain').onclick=startPractice;show('end');playEnd(true,false)},true)};
 let armed=false;
 $('resetBtn').onclick=()=>{if(!armed){armed=true;$('resetBtn').textContent='Alles wissen? Tik nog een keer';setTimeout(()=>{armed=false;$('resetBtn').textContent='Opnieuw beginnen'},4000);return}S={};save();M={name:M.name,days:{},done:{},badges:[],exam:false};saveM();armed=false;$('resetBtn').textContent='Opnieuw beginnen';renderHome()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)renderHome()});
