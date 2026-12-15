@@ -67,6 +67,9 @@ h2{font-size:18px;margin:26px 0 10px}
 #nameIn{width:100%;font:inherit;font-size:22px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:14px}
 .news{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
 .news li{background:rgba(255,122,0,.16);border-radius:12px;padding:10px 14px;font-weight:700}
+#setBtn{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;width:46px;min-height:46px;display:grid;place-items:center;border-radius:12px}
+#settings{position:fixed;inset:0;z-index:7;background:rgba(10,16,36,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:min(100%,560px);border-radius:22px 22px 0 0;padding:22px 16px calc(22px + env(safe-area-inset-bottom));animation:rise .25s both}
 #cele{position:fixed;inset:0;z-index:8;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;animation:fadeIn .25s both}
 .flameWrap{position:relative;width:190px;height:200px;display:grid;place-items:center}
 .glow{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,0,.55),rgba(255,122,0,0) 65%);animation:glow 1.6s ease-in-out infinite alternate}
@@ -141,7 +144,7 @@ h2{font-size:18px;margin:26px 0 10px}
 </style>
 </head>
 <body>
-<header id="hdr"><div class="wrap"><h1>KNS oefenen</h1></div></header>
+<header id="hdr"><div class="wrap"><h1>KNS oefenen</h1><button id="setBtn" aria-label="Instellingen"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.600 7.600 0 0 0 0-2l2.100-1.600a.5.5 0 0 0 .1-.6l-2-3.500a.5.5 0 0 0-.6-.2l-2.500 1a7.400 7.400 0 0 0-1.700-1l-.4-2.600a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.600a7.400 7.400 0 0 0-1.700 1l-2.500-1a.5.5 0 0 0-.6.2l-2 3.500a.5.5 0 0 0 .1.6L4.600 11a7.600 7.600 0 0 0 0 2l-2.100 1.600a.5.5 0 0 0-.1.6l2 3.500c.1.2.4.300.6.2l2.500-1c.5.4 1.100.7 1.700 1l.4 2.600c0 .2.2.4.5.4h4c.3 0 .5-.2.5-.4l.4-2.600a7.400 7.400 0 0 0 1.700-1l2.500 1c.2.1.5 0 .6-.2l2-3.500a.5.5 0 0 0-.1-.6L19.400 13zM12 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z"/></svg></button></div></header>
 
 <main id="home" class="wrap">
   <div id="nameCard" hidden>
@@ -172,9 +175,7 @@ h2{font-size:18px;margin:26px 0 10px}
     <h2>Badges</h2>
     <div class="badges" id="badges"></div>
     <p class="note">Een vraag ken je als je hem op 3 verschillende dagen goed hebt.<br>Het proefexamen komt als je alle 100 vragen kent.</p>
-    <button class="tiny" id="nameBtn">Naam wijzigen</button>
-    <button class="tiny" id="resetBtn" style="margin-top:4px">Opnieuw beginnen</button>
-    <p class="note">Vragen en foto's: fotoboek Naar Nederland, © 2014 Ministerie van SZW.</p>
+        <p class="note">Vragen en foto's: fotoboek Naar Nederland, © 2014 Ministerie van SZW.</p>
   </div>
 </main>
 
@@ -212,6 +213,15 @@ h2{font-size:18px;margin:26px 0 10px}
   <button class="second" id="eHome">Klaar voor nu</button>
 </main>
 
+<div id="settings" hidden>
+  <div class="sheet" role="dialog" aria-label="Instellingen">
+    <h2 style="margin:0 0 14px;font-size:22px">Instellingen</h2>
+    <button class="second" id="nameBtn" style="margin-top:0">Naam wijzigen</button>
+    <button class="second" id="resetBtn" style="margin-top:10px;color:var(--bad)">Opnieuw beginnen</button>
+    <p class="note" style="margin:8px 0 0">Opnieuw beginnen wist alle voortgang.</p>
+    <button class="second" id="setClose" style="margin-top:18px;background:var(--blue);color:#fff">Sluiten</button>
+  </div>
+</div>
 <div id="cele" hidden>
   <div class="flameWrap"><div class="glow"></div>
     <svg class="flame" viewBox="0 0 100 120" aria-hidden="true"><path fill="#ff7a00" d="M50 4C58 30 86 46 86 80a36 36 0 0 1-72 0c0-16 9-27 15-39 4 10 8 14 13 12C40 36 42 18 50 4z"/><path class="in" fill="#ffd23a" d="M50 58c6 12 17 19 17 33a17 17 0 0 1-34 0c0-12 10-19 17-33z"/></svg>
@@ -483,7 +493,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 
 let mode='',queue=[],pos=0,first={},wrongSet=[],answers={},total=0,tick=null,left=0,locked=false;
 
-function show(v){for(const s of ['home','quiz','end'])$(s).hidden=s!==v;$('hdr').hidden=v==='quiz';window.scrollTo(0,0)}
+function show(v){for(const s of ['home','quiz','end'])$(s).hidden=s!==v;$('hdr').hidden=v==='quiz';$('setBtn').hidden=v!=='home'||!M.name;window.scrollTo(0,0)}
 function counts(){let k=0,b=0;for(const q of Q){const s=S[q[0]];if(!s)continue;if(s.b>=KNOWN)k++;else b++}return{k,b,n:Q.length-k-b}}
 function pickRound(){
   const t=day(),due=[],fresh=[];
@@ -621,12 +631,15 @@ $('stopBtn').onclick=()=>{clearInterval(tick);hush();$('eVerdict').style.color='
 $('eHome').onclick=()=>{$('eVerdict').style.color='';renderHome()};
 $('nameOk').onclick=()=>{const v=$('nameIn').value.trim();if(!v){$('nameIn').focus();return}M.name=v.slice(0,20);saveM();renderHome()};
 $('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('nameOk').onclick()});
-$('nameBtn').onclick=()=>{$('nameIn').value=M.name;$('nameCard').hidden=false;$('homeMain').hidden=true;window.scrollTo(0,0);$('nameIn').focus()};
+$('setBtn').onclick=()=>{$('settings').hidden=false};
+$('setClose').onclick=()=>{$('settings').hidden=true};
+$('settings').onclick=e=>{if(e.target===$('settings'))$('settings').hidden=true};
+$('nameBtn').onclick=()=>{$('settings').hidden=true;$('nameIn').value=M.name;$('nameCard').hidden=false;$('homeMain').hidden=true;window.scrollTo(0,0);$('nameIn').focus()};
 let taps=0,tapT=0;
 $('hello').onclick=()=>{const n=Date.now();taps=n-tapT<600?taps+1:1;tapT=n;if(taps<5)return;taps=0;
   showStreak(5,()=>{mode='learn';total=10;wrongSet=[];$('eSub').textContent='in één keer goed. (Dit is een voorbeeld.)';$('eNews').textContent='';$('eList').innerHTML='';$('eAgain').textContent='Nog een ronde';$('eAgain').onclick=startPractice;show('end');playEnd(true,false)},true)};
 let armed=false;
-$('resetBtn').onclick=()=>{if(!armed){armed=true;$('resetBtn').textContent='Alles wissen? Tik nog een keer';setTimeout(()=>{armed=false;$('resetBtn').textContent='Opnieuw beginnen'},4000);return}S={};save();M={name:M.name,days:{},done:{},badges:[],exam:false};saveM();armed=false;$('resetBtn').textContent='Opnieuw beginnen';renderHome()};
+$('resetBtn').onclick=()=>{if(!armed){armed=true;$('resetBtn').textContent='Alles wissen? Tik nog een keer';setTimeout(()=>{armed=false;$('resetBtn').textContent='Opnieuw beginnen'},4000);return}S={};save();M={name:M.name,days:{},done:{},badges:[],exam:false};saveM();armed=false;$('resetBtn').textContent='Opnieuw beginnen';$('settings').hidden=true;renderHome()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)renderHome()});
 renderHome();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
